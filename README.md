@@ -2,9 +2,9 @@
 
 (formerly StudyLife)
 
-[![CI](https://github.com/lukislp/studylife-discord/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studylife-discord/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/lukislp/studylife-discord?label=openssf+scorecard&style=flat)](https://scorecard.dev/viewer/?uri=github.com/lukislp/studylife-discord) [![CodeQL](https://github.com/lukislp/studylife-discord/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukislp/studylife-discord/security/code-scanning)
-[![Release](https://img.shields.io/github/v/release/lukislp/studylife-discord)](https://github.com/lukislp/studylife-discord/releases)
-[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studylife-discord)](LICENSE)
+[![CI](https://github.com/lukislp/studyatrium-discord/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studyatrium-discord/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/lukislp/studyatrium-discord?label=openssf+scorecard&style=flat)](https://scorecard.dev/viewer/?uri=github.com/lukislp/studyatrium-discord) [![CodeQL](https://github.com/lukislp/studyatrium-discord/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukislp/studyatrium-discord/security/code-scanning)
+[![Release](https://img.shields.io/github/v/release/lukislp/studyatrium-discord)](https://github.com/lukislp/studyatrium-discord/releases)
+[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studyatrium-discord)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
 
 Discord bot for [StudyAtrium](https://github.com/lukislp/studylife): slash commands for
@@ -65,7 +65,7 @@ uv run ruff format --check .
    Invite the bot to your server with the `applications.commands` and `bot` (Send
    Messages) scopes.
 2. Register `studylife-discord` as an ordinary add-on on your own
-   [studylife-developers](https://github.com/lukislp/studylife-developers) instance
+   [studyatrium-developers](https://github.com/lukislp/studyatrium-developers) instance
    (same generic connect flow as studylife-cli/studylife-alexa): **Client ID**:
    `studylife-discord`, redirect URI `http://127.0.0.1:8765/callback` (through `8768`).
    Scopes: Read the course catalog, Read live timer state, Read session history, Read

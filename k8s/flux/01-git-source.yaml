@@ -11,7 +11,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 5m
-  url: https://github.com/lukislp/studylife-discord.git
+  url: https://github.com/lukislp/studyatrium-discord.git
   ref:
     branch: main
   secretRef:
