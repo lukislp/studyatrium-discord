@@ -29,8 +29,9 @@ there's no per-Discord-user account linking. One StudyAtrium account logs in onc
 - `/studiengaenge` - alle Studiengänge
 - `/fortschritt studiengang:<Name>` - ECTS-Fortschritt, derived client-side from
   `Courses` + `CourseGoals` since `StudyPrograms.Get` only returns quotas, not actual
-  progress (same approach as studylife-alexa's `ProgramProgressIntent`); the built-in
-  program (`id: null`) has no detail endpoint and is reported as such
+  progress (same approach as studylife-alexa's `ProgramProgressIntent`). Every study
+  program has a numeric id since server 5.0.0 (the former built-in program is now a normal
+  one); `/kurse` does not count archived courses
 - `/notizen-suche suchbegriff:<...>`
 - `/notizen-anzahl`
 - `/notiz-erstellen text:<...>`

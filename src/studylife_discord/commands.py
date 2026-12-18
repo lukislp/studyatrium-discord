@@ -206,7 +206,8 @@ def _next_upcoming_session(
 
 
 async def handle_kurse(client: StudyLifeClient, options: dict[str, str]) -> str:
-    courses = await client.list_courses()
+    # Archived courses (server 5.0.0, `archivedAt` set) are history, not current courses.
+    courses = [c for c in await client.list_courses() if not c.get("archivedAt")]
     if not courses:
         return "Du hast aktuell keine Kurse in StudyAtrium angelegt."
     return f"Du hast aktuell {_pluralize(len(courses), 'Kurs', 'Kurse')} in StudyAtrium."
@@ -280,12 +281,6 @@ async def handle_fortschritt(client: StudyLifeClient, options: dict[str, str]) -
     program = _find_program_by_name(programs, query)
     if program is None:
         return f"Ich konnte keinen Studiengang namens {query} finden."
-    if program.get("id") is None:
-        program_name = str(program.get("name", query))
-        return (
-            f"Für den eingebauten Studiengang {program_name} sind über die "
-            "Schnittstelle leider keine Fortschrittsdaten verfügbar."
-        )
 
     detail = await client.get_study_program(int(program["id"]))
     courses = await client.list_courses()

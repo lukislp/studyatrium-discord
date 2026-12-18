@@ -89,6 +89,28 @@ async def test_handle_kurse_one_uses_singular() -> None:
     assert "1 Kurs " in result
 
 
+async def test_handle_kurse_does_not_count_archived_courses() -> None:
+    client = FakeClient(
+        courses=[
+            {"id": 1},
+            {"id": 100001, "archivedAt": "2026-12-01T10:00:00"},
+            {"id": 2, "archivedAt": None},
+        ]
+    )
+
+    result = await handle_kurse(client, {})
+
+    assert "2 Kurse" in result
+
+
+async def test_handle_kurse_only_archived_counts_as_none() -> None:
+    client = FakeClient(courses=[{"id": 1, "archivedAt": "2026-12-01T10:00:00"}])
+
+    result = await handle_kurse(client, {})
+
+    assert result == "Du hast aktuell keine Kurse in StudyAtrium angelegt."
+
+
 async def test_handle_kurse_multiple_uses_plural() -> None:
     client = FakeClient(courses=[{"id": 1}, {"id": 2}])
 
@@ -323,14 +345,22 @@ async def test_handle_fortschritt_found_via_fuzzy_match() -> None:
     assert "Applied Artificial Intelligence" in result
 
 
-async def test_handle_fortschritt_builtin_program_has_no_progress_data() -> None:
-    programs = [{"id": None, "name": "Eigene Kurse"}]
-    client = FakeClient(study_programs=programs)
+async def test_handle_fortschritt_former_builtin_program_is_a_normal_program() -> None:
+    # Server 5.0.0: the former built-in programme has a numeric id (> 100000) like any other.
+    programs = [{"id": 100001, "name": "Eigene Kurse"}]
+    detail = {"name": "Eigene Kurse", "groupEctsQuotas": {"Pflicht": 10}}
+    courses = [{"id": 100062, "ects": 5, "group": "Pflicht"}]
+    goals = [{"courseId": 100062, "completedAt": "2026-12-01T10:00:00"}]
+    client = FakeClient(
+        study_programs=programs,
+        program_details={100001: detail},
+        courses=courses,
+        course_goals=goals,
+    )
 
     result = await handle_fortschritt(client, {"studiengang": "Eigene Kurse"})
 
-    assert "keine Fortschrittsdaten verfügbar" in result
-    assert not any(call[0] == "get_study_program" for call in client.calls)
+    assert result == "Du hast 5 von 10 ECTS in Eigene Kurse abgeschlossen."
 
 
 async def test_handle_fortschritt_zero_ects_quotas() -> None:
